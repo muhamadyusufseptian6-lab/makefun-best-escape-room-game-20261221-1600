@@ -22,6 +22,11 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// The Undelivered Room: one room, three locks, one last letter.
+// This entrypoint hands in game/ + screenshots/ and writes the dossier.
+const ENTRY_TITLE = 'The Undelivered Room';
+console.log(`${ENTRY_TITLE}: handing in the night sorting office to ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
